@@ -315,26 +315,22 @@ addEventListener('keydown',e=>{if(e.code==='Escape')$('shot').hidden=true;if(e.c
 addEventListener('blur',()=>{inp.L=inp.R=0});addEventListener('contextmenu',e=>{if(e.target.id!=='pic')e.preventDefault()});
 document.addEventListener('visibilitychange',()=>document.hidden?nap():wake());addEventListener('pointerup',wake);
 const showSnd=()=>{$('snd').setAttribute('aria-label',S.snd?'Sound on':'Sound off');$('snd').classList.toggle('off',!S.snd);$('snd').setAttribute('aria-pressed',S.snd)};showSnd();$('snd').onclick=()=>{S.snd=!S.snd;save();showSnd();$('snd').blur()};
-cv.addEventListener('click',()=>{if(mode!=='end')return;if(endT<SPIN)endT=SPIN;else if(!$('end').hidden)more(false)});
+cv.addEventListener('click',()=>{if(mode==='end'&&endT<SPIN)endT=SPIN});
 const showView=()=>{$('view-b').textContent='View: '+VIEWS[S.view]},nextView=()=>{S.view=(S.view+1)%3;save();showView();firstCam=true;if(mode==='mow')tip(S.view===2?'The flag is behind you. Trust your hands.':'',2.6)};if(!VIEWS[S.view])S.view=0;showView();$('view-b').onclick=()=>{nextView();$('view-b').blur()};
 let tipT=0;const tip=(t,s=4)=>{const e=$('tip');if(t)e.textContent=t;e.style.opacity=t?1:0;tipT=t?clock+s:0};
-function play(){reset();mode='mow';shown=0;$('start').hidden=$('end').hidden=true;$('hud').hidden=false;$('steer').hidden=false;tip('Line up on the flag');document.activeElement.blur()}
+function play(){reset();mode='mow';shown=0;$('start').hidden=$('end').hidden=$('ctas').hidden=true;$('hud').hidden=false;$('steer').hidden=false;tip('Line up on the flag');document.activeElement.blur()}
 $('again').onclick=play;$('re').onclick=play;
 function pick(k){S.hole=k;H=HOLES[k];RUN=H.run;AIM=RUN+21.4;ZL=RUN+16;GREEN=[0,AIM+2.5,12.5,10.5];SAND=H.sand;course();lines();reset();mode='wait';save();showHoles()}
 function showHoles(){$('holes').innerHTML=Object.entries(HOLES).map(([k,h])=>`<button data-k="${k}" aria-pressed="${k===S.hole}"><b>${h.name}</b><span>${yards(h)} yards</span><span>${S.bests[k]?'Best '+(+S.bests[k]):'Not mowed yet'}</span></button>`).join('')}
 $('holes').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==S.hole)pick(b.dataset.k)};
-$('other').onclick=()=>{$('end').hidden=true;$('start').hidden=false;reset();mode='wait'};
-const wide=matchMedia('(min-width:900px) and (min-height:560px)');
-function more(on){$('end').classList.toggle('open',on||wide.matches);$('moreb').setAttribute('aria-expanded',on);$('moreb').firstElementChild.textContent=on?'Show my line':'More'}
-wide.addEventListener('change',()=>more(false));$('moreb').onclick=()=>more(!$('end').classList.contains('open'));
-{let y=null;$('end').addEventListener('pointerdown',e=>{y=e.clientY});addEventListener('pointerup',e=>{if(y!==null&&!wide.matches){const d=e.clientY-y;if(d<-28)more(true);else if(d>28)more(false)}y=null});addEventListener('pointercancel',()=>{y=null})} // swipe up, swipe down
+$('other').onclick=()=>{$('end').hidden=$('ctas').hidden=true;$('start').hidden=false;reset();mode='wait'};
 function hud(){
   if(mode==='mow'&&inp.pid===null){const el=$('steer');el.firstElementChild.style.transform=`translateX(${inp.key*(el.clientWidth/2-38)}px)`}
   if(mode==='mow'){const n=clamp(Math.ceil((RUN-P.z)*1.0936),0,yards(H));if($('left').textContent!=n)$('left').textContent=n;if(tipT&&clock>tipT)tip('')}
   if(mode==='end'){if($('hud').hidden===false&&endT>.4)$('hud').hidden=true;const m=ideal.userData.m;const t=endT-SPIN;ideal.visible=t>2.6;m.opacity=smooth(2.7,3.8,t)*.75;
-    if(t>3.1&&$('end').hidden){$('end').hidden=false;$('say').textContent='';$('facts').textContent='';$('best').textContent=`${H.name} hole, best ${S.bests[S.hole]||0}`;more(false)}
+    if(t>3.1&&$('end').hidden){$('end').hidden=$('ctas').hidden=false;$('say').textContent='';$('facts').textContent='';$('best').textContent=`${H.name} hole, best ${S.bests[S.hole]||0}`}
     if(t>3.1){const n=Math.round(score.pts*smooth(3.1,calm?3.11:4.4,t));$('pts').textContent=n;if(t>=4.4&&!shown){shown=1;if(score.pts>=LASER)win();else $('say').textContent=VERDICT.find(v=>score.pts>=v[0])[1];
-      $('facts').innerHTML=`<span>Average drift <b>${feet(score.drift)}</b></span><span>Worst <b>${feet(score.worst)}</b></span><span>Wobble <b>${score.wob<1?'none to speak of':score.wob<1.8?'slight':score.wob<3?'noticeable':'heavy'}</b></span>`}}}}
+      $('facts').innerHTML=`<span>Drift <b>${feet(score.drift)}</b></span><span>Worst <b>${feet(score.worst)}</b></span><span>Wobble <b>${score.wob<1?'none':score.wob<1.8?'slight':score.wob<3?'noticeable':'heavy'}</b></span>`}}}}
 
 /* ---------- you laid a laser ---------- */
 const LASER=VERDICT[0][0],starSvg=(()=>{let s='';const p=i=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?21:48;return (Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1)};for(let i=0;i<10;i++)s+=`<path d="M0,0L${p(i)}L${p(i+1)}Z" fill="${['#ffe58a','#d99a1c'][i%2]}"/>`;return s+`<path d="M${[...Array(10).keys()].map(p).join('L')}Z" fill="none" stroke="#fff3c0" stroke-width="1.6" stroke-linejoin="round"/>`})();

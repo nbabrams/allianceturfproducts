@@ -87,44 +87,34 @@ button:focus-visible,[role=slider]:focus-visible{outline:3px solid var(--gold);o
 </div>
 
 <style>
-/* The line is the prize: a slim score bar, everything else slides up when asked for. */
-#end{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:54px 18px max(18px,2.5vh);background:linear-gradient(transparent,rgba(14,14,12,.82) 46%);touch-action:none}
-#end.open{background:linear-gradient(transparent,rgba(14,14,12,.8) 74px,rgba(14,14,12,.92))}
-#panel{display:grid;max-width:620px;margin-inline:auto}
-#endmark{position:fixed;top:14px;left:14px;width:44px;height:auto}
-#score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px}
-#pts{font-size:68px;line-height:.95}
-#say{font-size:clamp(21px,5.9vw,30px);line-height:1.08;min-height:1.08em;text-wrap:balance}#best{font-size:15px}
-#quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-#quick button,#next button{white-space:nowrap;min-height:50px;padding:0 6px;border-radius:4px;background:rgba(245,243,240,.18);font-size:16px}
-#quick #re{background:var(--warm);color:var(--black)}
-#moreb svg{width:16px;height:16px;margin-left:7px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.open #moreb svg{transform:rotate(180deg)}
-#more{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .36s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .36s}
-.open #more{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
-#more>div{overflow:hidden;display:grid;gap:12px}
-#facts{display:flex;flex-wrap:wrap;gap:2px 20px;margin:14px 0 0;font-size:16px}#facts b{color:#fff}
-#next{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#demo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:12px 0 4px;border-top:1px solid rgba(245,243,240,.25)}#demo p{grid-column:1/-1;margin:0;font-size:16px;line-height:1.35}
-#ask{padding:0 10px;white-space:nowrap;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:18px;min-height:52px;min-width:0;align-self:auto}#see{color:var(--warm);font-weight:700;font-size:16px;padding:14px 4px;text-underline-offset:4px}
+/* The line is the prize: demo links up by the logo, score, stats and small buttons along the bottom, nothing in between. */
+#ctas{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 14px}
+#ctas img{margin-right:auto;flex:none;filter:drop-shadow(0 1px 5px rgba(0,0,0,.35))}
+#ctas p{margin:0;font-weight:700;font-size:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);display:none}
+#ctas a{display:grid;place-items:center;min-height:44px;padding:0 13px;border-radius:4px;font-weight:700;font-size:15px;line-height:1.1;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(17,17,17,.68)}#ctas #ask{background:var(--red)}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:900px) and (min-height:560px){ /* room to spare: everything in a card on the left, the line stays clear */
-  #end,#end.open{right:auto;left:32px;bottom:32px;width:372px;padding:22px;border-radius:8px;background:rgba(14,14,12,.84)}
-  #moreb{display:none}#quick{grid-template-columns:1fr}#pts{font-size:88px}}
+#end{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:44px 14px max(14px,2vh);background:linear-gradient(transparent,rgba(14,14,12,.84) 44%)}
+#panel{display:grid;gap:8px;max-width:620px;margin-inline:auto}
+#score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 12px}
+#pts{font-size:58px;line-height:.95}
+#say{font-size:clamp(20px,5.500vw,28px);line-height:1.08;min-height:1.08em;text-wrap:balance}#best{font-size:14px}
+#facts{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;font-size:14px;line-height:1.35;min-height:1.35em}#facts b{color:#fff}
+#next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#next button{white-space:nowrap;min-height:44px;padding:0 4px;border-radius:4px;background:rgba(245,243,240,.2);font-size:15px}#next #re{background:var(--warm);color:var(--black)}
+@media(min-width:900px){#ctas{padding:20px 24px;gap:10px}#ctas p{display:grid;align-items:center;min-height:44px;padding:0 15px;border-radius:4px;background:rgba(17,17,17,.68);font-size:15px;text-shadow:none}}
+@media(min-width:900px) and (min-height:560px){#end{right:auto;left:24px;bottom:24px;width:396px;padding:18px;border-radius:8px;background:rgba(14,14,12,.8)}#pts{font-size:76px}}
 </style>
-<div id="end" hidden>
-  <img id="endmark" src="assets/atp-icon.svg" alt="Alliance Turf Products" width="44" height="52">
-  <div id="panel">
-    <div id="score"><span class="num" id="pts" aria-label="Score out of 100">0</span><div><h2 id="say"></h2><span id="best"></span></div><svg id="gold" viewBox="-50 -52 100 100" role="img" aria-label="Gold star" hidden></svg></div>
-    <div id="quick"><button id="re">Mow again</button><button id="moreb" aria-expanded="false" aria-controls="more"><span>More</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button></div>
-    <div id="more"><div>
-      <p id="facts"></p>
-      <div id="next"><button id="other">Change hole</button><button id="share">Share score</button></div>
-      <div id="demo"><p>Try the real one. Let us leave a mower on your property for a week.</p>
-        <a class="go" id="ask" target="_blank" rel="noopener" href="https://allianceturfproducts.com/?utm_source=mowing-game&utm_medium=game&utm_campaign=lay-a-laser#contact">Request a demo</a>
-        <a id="see" target="_blank" rel="noopener" href="https://allianceturfproducts.com/?utm_source=mowing-game&utm_medium=game&utm_campaign=lay-a-laser#equipment">See the LM551</a></div>
-    </div></div>
-  </div>
+<div id="ctas" hidden>
+  <img src="assets/atp-icon.svg" alt="Alliance Turf Products" width="44" height="52">
+  <p>Let us leave a mower on your property for a week.</p>
+  <a id="see" target="_blank" rel="noopener" href="https://allianceturfproducts.com/?utm_source=mowing-game&utm_medium=game&utm_campaign=lay-a-laser#equipment">See the LM551</a>
+  <a id="ask" target="_blank" rel="noopener" href="https://allianceturfproducts.com/?utm_source=mowing-game&utm_medium=game&utm_campaign=lay-a-laser#contact">Request a demo</a>
 </div>
+<div id="end" hidden><div id="panel">
+  <div id="score"><span class="num" id="pts" aria-label="Score out of 100">0</span><div><h2 id="say"></h2><span id="best"></span></div><svg id="gold" viewBox="-50 -52 100 100" role="img" aria-label="Gold star" hidden></svg></div>
+  <p id="facts"></p>
+  <div id="next"><button id="re">Mow again</button><button id="other">Change hole</button><button id="share">Share score</button></div>
+</div></div>
 
 <style>
 /* The win: a gold star slams in, a laser underlines the words, gold flies. Everything is visible without animation. */
