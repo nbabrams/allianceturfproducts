@@ -1,0 +1,33 @@
+Straight line mowing: third-party assets
+Every item below is licensed for commercial use.
+
+Driver character: Microsoft Rocketbox Avatar Library, recolored. MIT License, Copyright (c) 2020 Microsoft.
+Tree shapes and foliage pictures: EZ-Tree by Daniel Greenheck, simplified and recolored. MIT License, Copyright (c) 2024 Daniel Greenheck.
+Sky: Rooitou Park, Poly Haven. CC0.
+three.js 0.170.0: MIT License, Copyright (c) 2010-2024 three.js authors.
+Fonts: Oswald and DM Sans, via Google Fonts. SIL Open Font License 1.1.
+
+Made for this game: the mower model (built by hand from product photos and published sizes), the turf and bark textures, all sound, all code.
+
+The Alliance Turf Products logo belongs to Alliance Turf Products and is used for its own site.
+
+Baroness and LM551 are names of the mower's manufacturer.
+
+MIT License text:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
