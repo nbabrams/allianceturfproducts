@@ -368,7 +368,9 @@ async function makeCard(){
   x.font=D(40);x.fillStyle='#f5f3f0';x.fillText('out of 100',nw+34,HT-318);x.font=D(40,700);x.fillText(`${H.name} hole, ${yards(H)} yards`,nw+34,HT-262);
   if(laser){const s=['#ffe58a','#d99a1c'],cx=W-165,cy=HT-420,k=i=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?52:118;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=24;x.beginPath();for(let i=0;i<10;i++)x.lineTo(...k(i));x.closePath();x.fillStyle=s[1];x.fill();x.restore();for(let i=0;i<10;i++){x.beginPath();x.moveTo(cx,cy);x.lineTo(...k(i));x.lineTo(...k(i+1));x.closePath();x.fillStyle=s[i%2];x.fill()}}
   const say=VERDICT.find(v=>score.pts>=v[0])[1].toUpperCase();let fs=104;do{x.font=F(fs);fs-=4}while(x.measureText(say).width>W-116);x.fillStyle=laser?'#ffd45e':'#fff';x.fillText(say,58,HT-118);
-  x.fillStyle='#c41e2a';x.fillRect(58,HT-92,W-116,5);x.font=D(34);x.fillStyle='#f5f3f0';x.fillText('Can you mow a straighter line?',58,HT-38);x.font=D(34,700);x.textAlign='right';x.fillText(CARD_URL,W-58,HT-38);
+  x.fillStyle='#c41e2a';x.fillRect(58,HT-92,W-116,5);// dare on the left, address on the right, always with a gap between them
+  const dare='Can you beat it?';let u=36,dw,uw;do{x.font=D(u);dw=x.measureText(dare).width;x.font=D(u,700);uw=x.measureText(CARD_URL).width;u--}while(dw+uw+48>W-116&&u>18);u++;
+  x.fillStyle='#f5f3f0';x.font=D(u);x.fillText(dare,58,HT-38);x.font=D(u,700);x.textAlign='right';x.fillText(CARD_URL,W-58,HT-38);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
 let dl=null;const inClaude=!!self.claude;if(inClaude&&self.claude.use)self.claude.use('downloads').then(d=>{dl=d;if(d&&card)$('save').hidden=false}).catch(()=>{});
 const cardFile=()=>new File([card],'mowing-score.jpg',{type:'image/jpeg'}),hush=t=>$('note').textContent=t;
