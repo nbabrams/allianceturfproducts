@@ -376,7 +376,9 @@ let dl=null;const inClaude=!!self.claude;if(inClaude&&self.claude.use)self.claud
 const cardFile=()=>new File([card],'mowing-score.jpg',{type:'image/jpeg'}),hush=t=>$('note').textContent=t;
 $('share').onclick=async()=>{if(winT>=0){$('win').hidden=true;$('say').textContent=VERDICT[0][1];$('gold').removeAttribute('hidden')}$('share').disabled=true;try{card=await makeCard();if(cardUrl)URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(card);$('pic').src=cardUrl;
   let can=false;try{can=!inClaude&&!!navigator.canShare&&navigator.canShare({files:[cardFile()]})}catch(e){}$('send').hidden=!can;$('save').hidden=inClaude?!dl:can&&phone;hush($('send').hidden&&$('save').hidden?'Press and hold the picture to save it.':'');$('shot').hidden=false}catch(e){console.error(e)}$('share').disabled=false};
-$('send').onclick=()=>navigator.share({files:[cardFile()],title:'Mow a straight line',text:`I scored ${score.pts} out of 100 mowing a straight line. Can you beat it?`}).catch(e=>{if(e.name!=='AbortError')hush('Sharing did not work. Press and hold the picture instead.')});
+// the link sits inside the message: many apps drop a separate link when a picture is attached
+const shareText=()=>`${score.pts>=LASER?`I laid a laser! ${score.pts}`:`I scored ${score.pts}`} out of 100 mowing a straight line on the ${H.name} hole. Can you beat it? https://${CARD_URL}/`;
+$('send').onclick=()=>navigator.share({files:[cardFile()],text:shareText()}).catch(e=>{if(e.name!=='AbortError')hush('Sharing did not work. Press and hold the picture instead.')});
 $('save').onclick=async()=>{if(inClaude){try{await dl.save({filename:'mowing-score.jpg',data:card});hush('Saved.')}catch(e){hush('Not saved.')}}else{const a=document.createElement('a');a.href=cardUrl;a.download='mowing-score.jpg';document.body.append(a);a.click();a.remove()}};
 const shut=()=>{$('shot').hidden=true};$('shut').onclick=shut;$('shot').onclick=e=>{if(e.target===$('shot'))shut()};
 
