@@ -299,7 +299,7 @@ function camera(dt){
   else if(endT<SPIN){ // one lap around the machine
     const q=smooth(0,SPIN,endT),a=Math.PI+q*Math.PI*2,d=(tall?6.4:5.6)+Math.cos(q*6.283)*.9,h=2.15+Math.cos(q*6.283)*.75;
     e.set(P.x+Math.sin(P.a+a)*d,gy+h,P.z-.4+Math.cos(P.a+a)*d);l.set(P.x,gy+(tall?.95:1.05),P.z-.4);k=endT<.9?4:16}
-  else{const t=endT-SPIN,q=smooth(0,3.1,t);e.set(0,height(0,0)+7.5,-13).lerp(V(P.x-sn*7,gy+3.5,P.z-cs*7),1-q);e.y+=Math.sin(q*Math.PI)*9;l.set(0,height(0,30),tall?13:22).lerp(V(P.x+sn*12,gy+.8,P.z+cs*12),1-q);k=t<1.2?5:20}
+  else{const t=endT-SPIN,q=smooth(0,3.1,t);e.set(0,height(0,0)+7.5,-13).lerp(V(P.x-sn*7,gy+3.5,P.z-cs*7),1-q);e.y+=Math.sin(q*Math.PI)*9;l.set(0,height(0,30),tall?17:26).lerp(V(P.x+sn*12,gy+.8,P.z+cs*12),1-q);k=t<1.2?5:20}
   if(firstCam){eye.copy(e);look.copy(l);firstCam=false}else{const f=ease(k,dt);eye.lerp(e,f);look.lerp(l,f)}cam.position.copy(eye);cam.up.set(0,1,0);if(pov)cam.up.transformDirection(M.root.matrixWorld);cam.lookAt(look);const fv=pov?(tall?76:58):(tall?58:44);if(cam.fov!==fv){cam.fov=fv;cam.updateProjectionMatrix()}
   const c=mode==='end'?eye:P,ahead=Q.patch*.32;U.uC.value.set(c.x+sn*ahead,c.z+cs*ahead);if(mode==='wait')U.uC.value.set(P.x,P.z);
   const s=2*EX/Q.shadow*6,tx=Math.round(P.x/s)*s,tz=Math.round((P.z-.4)/s)*s;sun.target.position.set(tx,gy,tz);sun.position.copy(SUN).multiplyScalar(30).add(sun.target.position)}
@@ -315,7 +315,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape')$('shot').hidden=true;if(e.c
 addEventListener('blur',()=>{inp.L=inp.R=0});addEventListener('contextmenu',e=>{if(e.target.id!=='pic')e.preventDefault()});
 document.addEventListener('visibilitychange',()=>document.hidden?nap():wake());addEventListener('pointerup',wake);
 const showSnd=()=>{$('snd').setAttribute('aria-label',S.snd?'Sound on':'Sound off');$('snd').classList.toggle('off',!S.snd);$('snd').setAttribute('aria-pressed',S.snd)};showSnd();$('snd').onclick=()=>{S.snd=!S.snd;save();showSnd();$('snd').blur()};
-cv.addEventListener('click',()=>{if(mode==='end'&&endT<SPIN)endT=SPIN});
+cv.addEventListener('click',()=>{if(mode!=='end')return;if(endT<SPIN)endT=SPIN;else if(!$('end').hidden)more(false)});
 const showView=()=>{$('view-b').textContent='View: '+VIEWS[S.view]},nextView=()=>{S.view=(S.view+1)%3;save();showView();firstCam=true;if(mode==='mow')tip(S.view===2?'The flag is behind you. Trust your hands.':'',2.6)};if(!VIEWS[S.view])S.view=0;showView();$('view-b').onclick=()=>{nextView();$('view-b').blur()};
 let tipT=0;const tip=(t,s=4)=>{const e=$('tip');if(t)e.textContent=t;e.style.opacity=t?1:0;tipT=t?clock+s:0};
 function play(){reset();mode='mow';shown=0;$('start').hidden=$('end').hidden=true;$('hud').hidden=false;$('steer').hidden=false;tip('Line up on the flag');document.activeElement.blur()}
@@ -324,11 +324,15 @@ function pick(k){S.hole=k;H=HOLES[k];RUN=H.run;AIM=RUN+21.4;ZL=RUN+16;GREEN=[0,A
 function showHoles(){$('holes').innerHTML=Object.entries(HOLES).map(([k,h])=>`<button data-k="${k}" aria-pressed="${k===S.hole}"><b>${h.name}</b><span>${yards(h)} yards</span><span>${S.bests[k]?'Best '+(+S.bests[k]):'Not mowed yet'}</span></button>`).join('')}
 $('holes').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==S.hole)pick(b.dataset.k)};
 $('other').onclick=()=>{$('end').hidden=true;$('start').hidden=false;reset();mode='wait'};
+const wide=matchMedia('(min-width:900px) and (min-height:560px)');
+function more(on){$('end').classList.toggle('open',on||wide.matches);$('moreb').setAttribute('aria-expanded',on);$('moreb').firstElementChild.textContent=on?'Show my line':'More'}
+wide.addEventListener('change',()=>more(false));$('moreb').onclick=()=>more(!$('end').classList.contains('open'));
+{let y=null;$('end').addEventListener('pointerdown',e=>{y=e.clientY});addEventListener('pointerup',e=>{if(y!==null&&!wide.matches){const d=e.clientY-y;if(d<-28)more(true);else if(d>28)more(false)}y=null});addEventListener('pointercancel',()=>{y=null})} // swipe up, swipe down
 function hud(){
   if(mode==='mow'&&inp.pid===null){const el=$('steer');el.firstElementChild.style.transform=`translateX(${inp.key*(el.clientWidth/2-38)}px)`}
   if(mode==='mow'){const n=clamp(Math.ceil((RUN-P.z)*1.0936),0,yards(H));if($('left').textContent!=n)$('left').textContent=n;if(tipT&&clock>tipT)tip('')}
   if(mode==='end'){if($('hud').hidden===false&&endT>.4)$('hud').hidden=true;const m=ideal.userData.m;const t=endT-SPIN;ideal.visible=t>2.6;m.opacity=smooth(2.7,3.8,t)*.75;
-    if(t>3.1&&$('end').hidden){$('end').hidden=false;$('say').textContent='';$('facts').textContent='';$('best').textContent=`Best on ${H.name}: ${S.bests[S.hole]||0}`}
+    if(t>3.1&&$('end').hidden){$('end').hidden=false;$('say').textContent='';$('facts').textContent='';$('best').textContent=`${H.name} hole, best ${S.bests[S.hole]||0}`;more(false)}
     if(t>3.1){const n=Math.round(score.pts*smooth(3.1,calm?3.11:4.4,t));$('pts').textContent=n;if(t>=4.4&&!shown){shown=1;if(score.pts>=LASER)win();else $('say').textContent=VERDICT.find(v=>score.pts>=v[0])[1];
       $('facts').innerHTML=`<span>Average drift <b>${feet(score.drift)}</b></span><span>Worst <b>${feet(score.worst)}</b></span><span>Wobble <b>${score.wob<1?'none to speak of':score.wob<1.8?'slight':score.wob<3?'noticeable':'heavy'}</b></span>`}}}}
 
@@ -380,8 +384,8 @@ const shut=()=>{$('shot').hidden=true};$('shut').onclick=shut;$('shot').onclick=
 
 /* ---------- every frame ---------- */
 let acc=0;function step(dt){clock+=dt;U.uT.value=clock;acc+=dt;while(acc>=1/120){drive(1/120);acc-=1/120}if(mode==='end')endT+=dt;settle(dt);clippings(dt,mode==='mow'&&P.v>1?(phone?2:4):0);camera(dt);hud();celebrate();sound({on:S.snd&&mode!=='wait'&&!(mode==='end'&&endT>18),rev:P.rev,reel:P.reel*(P.v>.5?1:.6),load:Math.abs(tilt(P.z))*4})}
-let last=0,slow=0,cnt=0;
-function frame(now){requestAnimationFrame(frame);const d=(now-last)/1000||0;last=now;step(Math.min(.05,d));R.render(scene,cam);if(d<.5){slow+=d;if(++cnt===60){if(slow/60>.024&&ratio>.8){ratio=Math.max(.8,ratio*.85);R.setPixelRatio(ratio);size()}slow=cnt=0}}}
+const LOW=phone?1.1:.8;let last=0,slow=0,cnt=0;
+function frame(now){requestAnimationFrame(frame);const d=(now-last)/1000||0;last=now;step(Math.min(.05,d));R.render(scene,cam);if(d<.5){slow+=d;if(++cnt===60){if(slow/60>.042&&ratio>LOW){ratio=Math.max(LOW,ratio*.85);R.setPixelRatio(ratio);size()}slow=cnt=0}}}
 addEventListener('resize',size);size();pick(S.hole);
 if(self.__test)self.__g={step,drive,judge,render:()=>R.render(scene,cam),R,scene,cam,P,M,inp,FEEL,S,play,pick,win,makeCard,get mode(){return mode},get score(){return score},tilt,setCam(e,l){cam.position.set(...e);cam.lookAt(...l)},bone};
 else requestAnimationFrame(frame);
