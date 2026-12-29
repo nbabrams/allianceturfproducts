@@ -504,6 +504,17 @@
   .equipment-card .btn { padding: 12px 24px; font-size: 13px; }
   .equipment-card:hover .btn-primary { background: var(--baroness-red-dark); }
   /* ── Lifestyle band ── */
+  .game-band { position: relative; background: var(--deep-black); overflow: hidden; }
+  .game-band img { width: 100%; height: clamp(380px, 34vw, 520px); object-fit: cover; object-position: right center; display: block; }
+  .game-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,17,17,0.9), rgba(17,17,17,0.6) 32%, transparent 60%); pointer-events: none; }
+  .game-band-copy { position: absolute; inset: 0; z-index: 1; max-width: 1164px; margin: 0 auto; padding: 0 2rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.25rem; color: white; }
+  .game-band-copy h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+  .game-band-copy p { max-width: 24em; line-height: 1.6; }
+  @media (max-width: 900px) {
+    .game-band img { height: auto; aspect-ratio: 4 / 3; }
+    .game-band::after { display: none; }
+    .game-band-copy { position: static; padding: 2.5rem 1.5rem 3rem; }
+  }
   .lifestyle-band { background: var(--deep-black); padding: 0; }
   .lifestyle-band-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
   .lifestyle-band img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
@@ -845,6 +856,16 @@
         <span>Orange County</span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- MOWING GAME -->
+<section class="game-band" id="game">
+  <img src="assets/img/game-band.webp" alt="Game scene: a Baroness LM551 mower with a laser-straight stripe behind it" loading="lazy" width="1920" height="720">
+  <div class="game-band-copy">
+    <h2>Mow a Straight Line.</h2>
+    <p>Take the Baroness LM551 down the fairway in our mowing game. Can you lay a laser?</p>
+    <a href="/mow/" class="btn btn-primary">Play the Game →</a>
   </div>
 </section>
 
@@ -1505,6 +1526,7 @@
       <li><a href="#grinders" onclick="showPage('grinders'); location.hash='grinders'; return false;">Grinders</a></li>
       <li><a href="#results" onclick="showPage('home', this.getAttribute('href')); return false;">Results</a></li>
       <li><a href="#about" onclick="showPage('home', this.getAttribute('href')); return false;">About</a></li>
+      <li><a href="/mow/">Mowing Game</a></li>
       <li><a href="#contact" onclick="showPage('home', this.getAttribute('href')); return false;">Contact</a></li>
     </ul>
     <div class="footer-baroness">
